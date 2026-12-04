@@ -35,14 +35,36 @@ import mx.loperstack.tokkip.data.Weather
 import mx.loperstack.tokkip.character.Sounds
 
 class TokkipCarService : CarAppService() {
+    override fun onCreate() {
+        super.onCreate()
+        CarDiag.install(this)
+    }
+
     // Any Android Auto host may connect: fine for a sideloaded personal build.
     override fun createHostValidator(): HostValidator = HostValidator.ALLOW_ALL_HOSTS_VALIDATOR
     override fun onCreateSession(): Session = TokkipSession()
 }
 
 class TokkipSession : Session() {
-    override fun onCreateScreen(intent: Intent): Screen = TokkipScreen(carContext)
+    override fun onCreateScreen(intent: Intent): Screen = try {
+        TokkipScreen(carContext)
+    } catch (e: Throwable) {
+        ProblemScreen(carContext, CarDiag.report(carContext, "al abrir", e))
+    }
 }
+
+/** What failed, instead of Android Auto's "unexpected error". */
+class ProblemScreen(context: CarContext, private val text: String) : Screen(context) {
+    override fun onGetTemplate(): Template = problemTemplate(text) {
+        try { screenManager.push(TokkipScreen(carContext)) } catch (e: Throwable) { CarDiag.report(carContext, "al reintentar", e); invalidate() }
+    }
+}
+
+fun problemTemplate(text: String, retry: () -> Unit): Template =
+    androidx.car.app.model.MessageTemplate.Builder(text.take(400))
+        .setTitle("Tokkip tuvo un problema")
+        .addAction(Action.Builder().setTitle("Reintentar").setOnClickListener { CarDiag.clear(); retry() }.build())
+        .build()
 
 class TokkipScreen(context: CarContext) : Screen(context), DefaultLifecycleObserver {
     private val painter = CarPainter(context) { invalidate() }
@@ -50,7 +72,12 @@ class TokkipScreen(context: CarContext) : Screen(context), DefaultLifecycleObser
 
     init { lifecycle.addObserver(this) }
 
-    override fun onCreate(owner: LifecycleOwner) {
+    /** Runs a step; if it fails, says so on screen instead of crashing. */
+    private inline fun safe(where: String, block: () -> Unit) {
+        try { block() } catch (e: Throwable) { CarDiag.report(carContext, where, e); invalidate() }
+    }
+
+    override fun onCreate(owner: LifecycleOwner) = safe("al empezar") {
         Store.init(carContext)
         Store.applyLook()
         Sounds.init(carContext)
@@ -61,7 +88,7 @@ class TokkipScreen(context: CarContext) : Screen(context), DefaultLifecycleObser
         }
     }
 
-    override fun onStart(owner: LifecycleOwner) {
+    override fun onStart(owner: LifecycleOwner) = safe("al mostrarse") {
         NowPlaying.start(carContext)
         painter.start()
         askLocationOnce()
@@ -80,7 +107,7 @@ class TokkipScreen(context: CarContext) : Screen(context), DefaultLifecycleObser
         }
     }
 
-    override fun onStop(owner: LifecycleOwner) {
+    override fun onStop(owner: LifecycleOwner) = safe("al ocultarse") {
         painter.stop()
         NowPlaying.stop()
     }
@@ -124,6 +151,11 @@ class TokkipScreen(context: CarContext) : Screen(context), DefaultLifecycleObser
     private fun icon(res: Int) = CarIcon.Builder(IconCompat.createWithResource(carContext, res)).build()
 
     override fun onGetTemplate(): Template {
+        CarDiag.last?.let { return problemTemplate(it) { invalidate() } }
+        return try { template() } catch (e: Throwable) { problemTemplate(CarDiag.report(carContext, "al dibujar la pantalla", e)) { invalidate() } }
+    }
+
+    private fun template(): Template {
         val playing = NowPlaying.track.value?.playing == true
         val strip = ActionStrip.Builder()
             .addAction(

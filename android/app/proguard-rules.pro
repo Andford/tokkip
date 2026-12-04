@@ -17,3 +17,11 @@
 -dontwarn org.tukaani.xz.**
 -dontwarn org.objectweb.asm.**
 # Tokkip's tools (assistant/TokkipTools.kt) are plain JSON: no reflection to keep.
+
+# Android Auto: the Car App Library sends its templates to the car by reflecting
+# over their fields, so R8 must leave them as they are. And in Tokkip's own
+# code, keep names and line numbers so an error in the car (car/CarDiag.kt)
+# says where it happened.
+-keep class androidx.car.app.** { *; }
+-keepattributes SourceFile,LineNumberTable,*Annotation*,Signature,InnerClasses,EnclosingMethod
+-keepnames class mx.loperstack.tokkip.** { *; }

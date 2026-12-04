@@ -137,7 +137,15 @@ class CarPainter(private val ctx: CarContext, private val onState: () -> Unit) :
     private val frame = object : Runnable {
         override fun run() {
             if (!running) return
-            render()
+            try {
+                render()
+            } catch (e: Throwable) {
+                // Stop painting and say what happened, instead of taking the whole car screen down.
+                running = false
+                CarDiag.report(ctx, "al pintar", e)
+                onState()
+                return
+            }
             handler.postDelayed(this, 33)
         }
     }
