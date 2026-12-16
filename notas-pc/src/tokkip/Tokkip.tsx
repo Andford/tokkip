@@ -169,7 +169,8 @@ export function Tokkip({ mood = 'calm', size = 120, jump = 0, className, title }
       const dpr = window.devicePixelRatio || 1
       const w = c.clientWidth
       const h = (w * VIEW_H) / VIEW_W
-      if (c.width !== Math.round(w * dpr)) {
+      // Both sides: a new canvas is 300×150, which can already match the width at 200%.
+      if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
         c.width = Math.round(w * dpr)
         c.height = Math.round(h * dpr)
       }
