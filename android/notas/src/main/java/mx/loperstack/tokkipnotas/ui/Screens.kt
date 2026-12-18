@@ -278,6 +278,8 @@ fun SettingsScreen() {
 
         SyncSection()
 
+        UpdatesSection()
+
         SectionLabel("TUS NOTAS")
         Panel(Modifier.fillMaxWidth(), padding = 16.dp) {
             Label("Todo vive en este teléfono. Guarda una copia donde quieras (Drive, tu PC…) y restáurala aquí o en otro teléfono.", Ink.Dim, 13.sp, FontWeight.Normal)

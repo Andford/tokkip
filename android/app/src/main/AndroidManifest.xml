@@ -21,6 +21,8 @@
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />
     <!-- The weather, the voice download and, if you allow it, Tokkip's web searches. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Its own updates: hands the new APK from its GitHub release to Android's installer (update/Updater.kt). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- Hold to talk with Tokkip (the phone's own speech recognition). -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- The video chat: Tokkip looks through the camera when you ask her something. Photos stay in memory. -->

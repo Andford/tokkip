@@ -1,5 +1,9 @@
 # Cambios
 
+## Diciembre 2026 — Tokkip 2.13 · Tokkip Notas 0.6 · Tokkip Fit 0.9
+
+- **Se actualizan solas también en el teléfono.** En **Ajustes → Actualizaciones** cada app te dice si hay versión nueva y qué trae; con un toque la descarga de GitHub, revisa que llegó completa (tamaño y SHA-256) y se la pasa al instalador de Android, que te pregunta y la pone encima sin perder nada. La primera vez Android te pide permitir que la app instale su versión nueva. El aviso se puede apagar.
+
 ## Diciembre 2026 — Tokkip PC 1.5 · Tokkip Notas para Windows 0.4
 
 - **Se actualizan solas.** Al abrir, Tokkip PC le pregunta a GitHub (una vez) si hay versión nueva; si la hay, aparece «Actualizar Tokkip a la …» arriba del menú de la bandeja. En **Ajustes → Actualizaciones** ves qué trae, y con un clic se descarga, se revisa que llegó completa (tamaño y SHA-256), se instala encima y Tokkip vuelve a abrir solo. Tokkip Notas hace lo mismo en **Ajustes**, una vez al día. Las dos dejan apagar el aviso.

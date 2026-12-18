@@ -382,6 +382,8 @@ private fun SettingsSheet(onPrivacy: () -> Unit, onWardrobe: () -> Unit, connect
             TextButton(onClick = onConnect) { Text(if (connected) "Revisar permisos" else "Conectar") }
             TextButton(onClick = onPrivacy) { Text("Privacidad") }
         }
+
+        UpdatesSection()
     }
 }
 

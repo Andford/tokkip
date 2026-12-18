@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Only to sync with the server you set up yourself (Ajustes → Sincronizar). -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Its own updates: hands the new APK from its GitHub release to Android's installer (update/Updater.kt). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:allowBackup="true"

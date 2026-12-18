@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Only for the map under Cardio routes, when you turn it on (data/Tiles.kt). -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Its own updates: hands the new APK from its GitHub release to Android's installer (update/Updater.kt). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- Health Connect, read only for now (docs/FIT-PLAN.md: what each phase asks for). -->
     <uses-permission android:name="android.permission.health.READ_STEPS" />
     <uses-permission android:name="android.permission.health.READ_DISTANCE" />

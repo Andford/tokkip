@@ -16,8 +16,8 @@ android {
         applicationId = "mx.loperstack.tokkipnotas"
         minSdk = 31
         targetSdk = 35
-        versionCode = 8
-        versionName = "0.5.0"
+        versionCode = 9
+        versionName = "0.6.0"
     }
 
     // The same stable key as Tokkip (.github/workflows/android.yml).

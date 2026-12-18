@@ -289,6 +289,8 @@ fun SettingsSheet(
             SectionTitle("Copia de seguridad")
             BackupRow()
             NotebookMoveRow()
+            SectionTitle("Actualizaciones")
+            UpdatesRow()
             SectionTitle("Tus dispositivos")
             Devices()
             Spacer(Modifier.height(8.dp))
