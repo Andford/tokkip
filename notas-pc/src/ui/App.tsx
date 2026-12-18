@@ -32,11 +32,13 @@ import { Home } from "./Home";
 import { Menu, PageIcon, ToastView, useNow } from "./kit";
 import { MoveDialog, PageView, StyleDialog } from "./PageView";
 import { SearchView, SettingsView, TemplateSheet, TrashView, ago, useSync } from "./Screens";
+import { checkSometimes, useUpdate } from "./Updates";
 import { Hop, Nav, Templates, Toast, useIndex } from "./state";
 
 const SIDEBAR_KEY = "notas.sidebar";
 
 export function App() {
+  useEffect(() => checkSometimes(), []);
   const ix = useIndex();
   const route = Nav.use();
   const picker = Templates.use();
@@ -132,6 +134,7 @@ export function App() {
 }
 
 function Sidebar({ ix, route, onSearch, onHide }: { ix: Index; route: string; onSearch: () => void; onHide: () => void }) {
+  const update = useUpdate();
   const hop = Hop.use();
   const inbox = ix.inbox.length;
   const favs = ix.favorites;
@@ -176,7 +179,7 @@ function Sidebar({ ix, route, onSearch, onHide }: { ix: Index; route: string; on
       </div>
       <div class="side-foot">
         <SideItem icon={Trash2} label="Papelera" count={ix.trash.length || undefined} on={route === "trash"} onClick={() => Nav.go("trash")} />
-        <SideItem icon={Settings} label="Ajustes" on={route === "settings"} onClick={() => Nav.go("settings")} />
+        <SideItem icon={Settings} label={update ? "Ajustes · versión nueva" : "Ajustes"} on={route === "settings"} onClick={() => Nav.go("settings")} />
         <SyncChip />
       </div>
     </aside>

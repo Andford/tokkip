@@ -77,6 +77,10 @@ export const Bridge = {
   quit: () => call<void>("quit_app"),
 
   openSettingsWindow: () => call<void>("open_settings_window"),
+  /** A newer Tokkip PC from GitHub, or null; throws "net:…" without internet. */
+  appUpdateCheck: () => callOrThrow<AppUpdate | null>("app_update_check"),
+  /** Downloads, checks and installs it; Tokkip closes and opens again by itself. */
+  appUpdateInstall: (update: AppUpdate) => callOrThrow<void>("app_update_install", { update }),
 
   /** Writes to %LOCALAPPDATA%\Tokkip\tokkip.log, next to the Rust lines. */
   log: (message: string) => call<void>("log_line", { message }),
@@ -291,6 +295,17 @@ export interface HookPreview {
 async function callOrThrow<T>(cmd: string, args?: Record<string, unknown>): Promise<T> {
   if (!IS_TAURI) throw new Error("not running inside Tokkip");
   return invoke<T>(cmd, args);
+}
+
+export interface AppUpdate {
+  version: string;
+  notes: string[];
+  date: string;
+  page: string;
+  url: string;
+  name: string;
+  size: number;
+  sha256: string | null;
 }
 
 export type BridgeEvent =

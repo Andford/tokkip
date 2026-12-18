@@ -110,6 +110,8 @@ export interface Settings {
   /** "primary", "cursor", or `at:<x>,<y>` for one display (logical origin). */
   screen: string;
   autostart: boolean;
+  /** Ask GitHub, when Tokkip starts, whether there's a newer version. */
+  checkUpdates: boolean;
   hooksInstalled: boolean;
   /** Claude model used by the chat. */
   model: string;
@@ -162,6 +164,7 @@ export const DEFAULT_SETTINGS: Settings = {
   mainPill: DEFAULT_MAIN_PILL,
   screen: "primary",
   autostart: false,
+  checkUpdates: true,
   hooksInstalled: false,
   model: "claude-opus-5",
   showPlanInNotch: false,

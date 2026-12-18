@@ -9,7 +9,7 @@ import { SEEDS, loadTheme, saveTheme, seedOf, type ThemeMode } from "../core/the
 import { watchTheme } from "../core/theme";
 
 watchTheme();
-import { Bridge, onEvent, type ShortcutsReport } from "../core/bridge";
+import { Bridge, onEvent, type AppUpdate, type ShortcutsReport } from "../core/bridge";
 import { CUSTOM_SERVER_KEY, providerDef, urlExposure } from "../core/providers";
 import {
   ISLAND_SHORTCUTS, SHORTCUTS, SHORTCUT_TEXT, activeKeys, displayKeys, duplicates, effective,
@@ -810,6 +810,72 @@ function languageRow(): HTMLElement {
   return h("div", { class: "row" }, h("label", { text: t("Language") }), select);
 }
 
+// ── Updates section ───────────────────────────────────────────────────────────
+
+/** A newer Tokkip PC from GitHub: what it brings, and installing it in one click. */
+function updatesSection(): HTMLElement {
+  const body = h("div", {});
+  const errorText = (e: unknown) => {
+    const s = String(e);
+    if (s.includes("net")) return t("I couldn't reach GitHub. Is there internet?");
+    if (s.includes("broken")) return t("The download arrived incomplete, so I didn't install it. Try again.");
+    return s.slice(0, 120);
+  };
+  const show = (u: AppUpdate | null, note = "") => {
+    clear(body);
+    if (!u) {
+      const look = h("button", { text: t("Look for updates") }) as HTMLButtonElement;
+      look.addEventListener("click", () => {
+        look.disabled = true;
+        look.textContent = t("Looking…");
+        Bridge.appUpdateCheck()
+          .then((found) => show(found, found ? "" : t("You have the newest version.")))
+          .catch((e) => show(null, errorText(e)));
+      });
+      body.append(h("div", { class: "row" }, look, note ? h("span", { class: "hint", text: note }) : ""));
+      return;
+    }
+    const install = h("button", { class: "primary", text: t("Update to {0}", { 0: u.version }) }) as HTMLButtonElement;
+    const status = h("div", { class: "hint" });
+    install.addEventListener("click", async () => {
+      install.disabled = true;
+      const off = await onEvent<number>("update-progress", (p) => {
+        status.textContent = p >= 1 ? t("Installing… Tokkip will close and open again by itself.") : t("Downloading {0}%…", { 0: Math.round(p * 100) });
+      });
+      try {
+        await Bridge.appUpdateInstall(u);
+      } catch (e) {
+        install.disabled = false;
+        status.textContent = errorText(e);
+      } finally {
+        if (typeof off === "function") off();
+      }
+    });
+    const notes = h("ul", { class: "update-notes" });
+    for (const n of u.notes.slice(0, 6)) notes.append(h("li", { text: n }));
+    body.append(
+      h("div", { class: "row" }, h("b", { text: t("Version {0} is ready", { 0: u.version }) })),
+      notes,
+      h("div", { class: "row" }, install),
+      status,
+    );
+  };
+  show(null);
+  // Opening Settings looks once by itself, if allowed.
+  if (settings.checkUpdates) void Bridge.appUpdateCheck().then((u) => u && show(u)).catch(() => {});
+  return h(
+    "section",
+    {},
+    h("h2", {}, h("span", { text: t("Updates") })),
+    h("div", { class: "hint", text: t("You have version {0}.", { 0: version }) }),
+    h("div", { class: "row" },
+      h("label", { text: t("Tell me when there's a new version") }),
+      toggle(settings.checkUpdates, (v) => { settings.checkUpdates = v; void save(); }),
+    ),
+    body,
+  );
+}
+
 // ── Shortcuts section ─────────────────────────────────────────────────────────
 
 const SHORTCUTS_UI = {
@@ -1247,6 +1313,7 @@ async function render() {
     activePillsSection(connected),
     integrationsSection(present),
     generalSection(),
+    updatesSection(),
     shortcutsSection(shortcutReport),
     h("div", {
       class: "hint",

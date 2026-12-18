@@ -1,5 +1,10 @@
 # Cambios
 
+## Diciembre 2026 — Tokkip PC 1.5 · Tokkip Notas para Windows 0.4
+
+- **Se actualizan solas.** Al abrir, Tokkip PC le pregunta a GitHub (una vez) si hay versión nueva; si la hay, aparece «Actualizar Tokkip a la …» arriba del menú de la bandeja. En **Ajustes → Actualizaciones** ves qué trae, y con un clic se descarga, se revisa que llegó completa (tamaño y SHA-256), se instala encima y Tokkip vuelve a abrir solo. Tokkip Notas hace lo mismo en **Ajustes**, una vez al día. Las dos dejan apagar el aviso.
+- Cada versión nueva se publica sola desde el CI como release de GitHub (`pc-v…`, `notas-pc-v…`, `tokkip-v…`, `notas-v…`, `fit-v…`), y **tokkip.loperstack.com** ahora vive en `site/`: toda la familia, descargas que siempre apuntan a la última versión y novedades.
+
 ## Octubre 2026 — Tokkip 2.1
 
 - **Despertador de Tokkip**, en Sueño: tus alarmas con hora, días (una vez, entre semana, fin de semana o los que escojas), nombre y posponer de 5, 9, 10 o 15 minutos. Suena con su propia melodía de kalimba y caja de música, por el canal de alarma, así que se escucha aunque el teléfono esté en silencio.

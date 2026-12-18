@@ -26,6 +26,8 @@ pub struct Settings {
     /// "primary" = the main display, "cursor" = whichever display the mouse is on.
     pub screen: String,
     pub autostart: bool,
+    /// Ask GitHub, when Tokkip starts, whether there's a newer version (updater.rs).
+    pub check_updates: bool,
     pub hooks_installed: bool,
     /// Claude model used by the chat. Changeable in the settings window.
     pub model: String,
@@ -110,6 +112,7 @@ impl Default for Settings {
             main_pill: "integration_wellness".into(),
             screen: "primary".into(),
             autostart: false,
+            check_updates: true,
             hooks_installed: false,
             model: default_model(),
             show_plan_in_notch: false,
@@ -383,6 +386,7 @@ mod tests {
   "mainPill": "agent_cursor",
   "screen": "cursor",
   "autostart": true,
+  "checkUpdates": false,
   "hooksInstalled": true,
   "model": "some-model",
   "showPlanInNotch": true,
@@ -786,6 +790,7 @@ mod tests {
                 "mainPill",
                 "screen",
                 "autostart",
+                "checkUpdates",
                 "hooksInstalled",
                 "model",
                 "showPlanInNotch",

@@ -11,6 +11,7 @@ import { DEFAULT_LOOK, SPECIES, loadLook, onLookChange, saveLook, type TokkipLoo
 import { CIRCLE, clipFor } from "../tokkip/shapes";
 import { play, setSoundsOn, soundsOn } from "../tokkip/sound";
 import { Confirm, Modal, PageIcon, SectionLabel, focusOnMount } from "./kit";
+import { UpdatesPanel } from "./Updates";
 import { Nav, Templates, ThemeState, Toast, type Theme } from "./state";
 
 export function TemplateSheet({ parent }: { parent: string | null }) {
@@ -269,6 +270,8 @@ export function SettingsView() {
         </div>
 
         {Store.canSync && <SyncPanel />}
+
+        <UpdatesPanel />
 
         <SectionLabel>Tus notas</SectionLabel>
         <div class="panel">

@@ -6,6 +6,7 @@
 mod secrets;
 mod store;
 mod sync;
+mod updater;
 
 use serde::Serialize;
 use std::path::PathBuf;
@@ -24,6 +25,33 @@ fn err<E: std::fmt::Display>(e: E) -> String {
 async fn on_db<T: Send + 'static>(db: &Shared, job: impl FnOnce(&Db) -> rusqlite::Result<T> + Send + 'static) -> Result<T, String> {
     let db = db.clone();
     tauri::async_runtime::spawn_blocking(move || job(&db)).await.map_err(err)?.map_err(err)
+}
+
+// ── Its own updates (updater.rs) ─────────────────────────────────────────────
+
+/// Is there a newer version? None when this is the newest.
+#[tauri::command]
+async fn app_update_check() -> Result<Option<updater::Update>, String> {
+    tauri::async_runtime::spawn_blocking(updater::check).await.map_err(|e| e.to_string())?
+}
+
+/// Downloads the new version (progress as "update-progress" 0..1), checks it,
+/// starts its installer silently and quits; the installer opens the app again.
+#[tauri::command]
+async fn app_update_install(app: tauri::AppHandle, update: updater::Update) -> Result<(), String> {
+    use tauri::Emitter;
+    let handle = app.clone();
+    let dir = std::env::temp_dir().join(concat!(env!("CARGO_PKG_NAME"), "-actualizacion"));
+    let path = tauri::async_runtime::spawn_blocking(move || {
+        updater::download(&update, &dir, |p| {
+            let _ = handle.emit("update-progress", p);
+        })
+    })
+    .await
+    .map_err(|e| e.to_string())??;
+    updater::install(&path)?;
+    app.exit(0);
+    Ok(())
 }
 
 #[tauri::command]
@@ -223,6 +251,8 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            app_update_check,
+            app_update_install,
             notas_load,
             notas_body,
             notas_upsert,

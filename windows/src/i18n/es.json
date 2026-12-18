@@ -450,6 +450,20 @@
   "{time} ago": "hace {time}",
   "{time} left · {count} breaths": "Quedan {time} · {count} respiraciones",
   "{total} past year": "{total} el último año",
-  "{used}/{max} slots in use — the main tool doesn't take one.": "{used}/{max} espacios en uso — la herramienta principal no ocupa ninguno."
+  "{used}/{max} slots in use — the main tool doesn't take one.": "{used}/{max} espacios en uso — la herramienta principal no ocupa ninguno.",
+  "I couldn't reach GitHub. Is there internet?": "No pude llegar a GitHub. ¿Hay internet?",
+  "The download arrived incomplete, so I didn't install it. Try again.": "La descarga llegó incompleta, así que no la instalé. Inténtalo otra vez.",
+  "Look for updates": "Buscar actualizaciones",
+  "Looking…": "Buscando…",
+  "You have the newest version.": "Ya tienes la versión más nueva.",
+  "Update to {0}": "Actualizar a la {0}",
+  "Installing… Tokkip will close and open again by itself.": "Instalando… Tokkip se va a cerrar y volver a abrir solito.",
+  "Downloading {0}%…": "Descargando {0}%…",
+  "Version {0} is ready": "La versión {0} está lista",
+  "Updates": "Actualizaciones",
+  "You have version {0}.": "Tienes la versión {0}.",
+  "Tell me when there's a new version": "Avisarme cuando haya versión nueva",
+  "Update Tokkip to {0}…": "Actualizar Tokkip a la {0}…",
+  "a new version is ready": "hay una versión nueva"
  }
 }

@@ -27,6 +27,7 @@ mod setup;
 mod sounds;
 mod spotify;
 mod tray;
+mod updater;
 #[cfg(windows)]
 mod webview_drop;
 
@@ -56,6 +57,37 @@ pub struct BootInfo {
     /// False where the OS has no global cursor (Wayland): the page then reports
     /// the cursor from its own mouse events.
     cursor_poll: bool,
+}
+
+// ── Its own updates (updater.rs) ─────────────────────────────────────────────
+
+fn shared_check_updates(app: &AppHandle) -> bool {
+    app.try_state::<Shared>().map(|s| s.settings.lock().unwrap().check_updates).unwrap_or(true)
+}
+
+/// Is there a newer version? None when this is the newest.
+#[tauri::command]
+async fn app_update_check() -> Result<Option<updater::Update>, String> {
+    tauri::async_runtime::spawn_blocking(updater::check).await.map_err(|e| e.to_string())?
+}
+
+/// Downloads the new version (progress as "update-progress" 0..1), checks it,
+/// starts its installer silently and quits; the installer opens the app again.
+#[tauri::command]
+async fn app_update_install(app: tauri::AppHandle, update: updater::Update) -> Result<(), String> {
+    use tauri::Emitter;
+    let handle = app.clone();
+    let dir = std::env::temp_dir().join(concat!(env!("CARGO_PKG_NAME"), "-actualizacion"));
+    let path = tauri::async_runtime::spawn_blocking(move || {
+        updater::download(&update, &dir, |p| {
+            let _ = handle.emit("update-progress", p);
+        })
+    })
+    .await
+    .map_err(|e| e.to_string())??;
+    updater::install(&path)?;
+    app.exit(0);
+    Ok(())
 }
 
 #[tauri::command]
@@ -423,6 +455,8 @@ pub fn run() {
         .manage(Chat::default())
         .manage(shortcuts::Registry::default())
         .invoke_handler(tauri::generate_handler![
+            app_update_check,
+            app_update_install,
             boot,
             save_settings,
             set_system_languages,
@@ -495,6 +529,16 @@ pub fn run() {
         .setup(move |app| {
             let handle = app.handle().clone();
             tray::build(&handle)?;
+            // A newer Tokkip PC? Asked once, a minute after starting, if allowed.
+            if shared_check_updates(&handle) {
+                let h = handle.clone();
+                tauri::async_runtime::spawn(async move {
+                    tokio::time::sleep(std::time::Duration::from_secs(60)).await;
+                    if let Ok(Ok(Some(u))) = tauri::async_runtime::spawn_blocking(updater::check).await {
+                        tray::offer_update(&h, &u.version);
+                    }
+                });
+            }
             // Before the island: see create_settings_window.
             create_settings_window(&handle);
             // Same rule for Tokkip's desktop window.
