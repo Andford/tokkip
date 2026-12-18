@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokkip, tu compañerito</title>
+  <meta name="description" content="Tokkip vive en tu teléfono, tu reloj, tu coche y tu PC: te recuerda tus pendientes, respira contigo, entrena contigo, guarda tus notas y cuida tu PC. Gratis, sin anuncios y sin rastrearte.">
+  <meta name="theme-color" content="#e8f3f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1918" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="canonical" href="https://tokkip.loperstack.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tokkip.loperstack.com/">
+  <meta property="og:title" content="Tokkip, tu compañerito">
+  <meta property="og:description" content="Un compañerito para tu teléfono, tu reloj, tu coche y tu PC.">
+  <meta property="og:image" content="https://tokkip.loperstack.com/img/og.png">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+{{shapes}}
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="isla" aria-label="Secciones">
+  <a class="marca" href="#"><img src="favicon.png" alt="" width="32" height="32">Tokkip</a>
+  <a class="ir solo-ancho" href="#donde">Dónde vive</a>
+  <a class="ir solo-ancho" href="#familia">Su familia</a>
+  <a class="ir solo-ancho" href="#novedades">Novedades</a>
+  <a class="ir descargar" href="#descargar">Descargar</a>
+</nav>
+
+<main id="contenido">
+
+<section class="envoltura portada" aria-labelledby="hola">
+  <div class="aparece">
+    <p class="sobretitulo"><span class="punto" aria-hidden="true"></span>Una familia de apps, una misma carita</p>
+    <h1 id="hola">Hola, soy Tokkip.</h1>
+    <p class="entrada">Un compañerito que vive en tu teléfono, en tu reloj, en tu coche y en tu PC. Te recuerda tus pendientes, respira y entrena contigo, guarda tus notas y cuida que tu PC y tu teléfono se sientan ligeros.</p>
+    <div class="acciones">
+      <a class="boton" href="#descargar">{{i:download}}Descargar gratis</a>
+      <a class="boton tonal" href="#familia">Conoce a su familia</a>
+    </div>
+    <ul class="sellos" aria-label="Lo que prometemos">
+      <li>{{i:visibility_off-fill}}Sin rastrearte</li>
+      <li>{{i:cloud_off-fill}}Sin nube nuestra</li>
+      <li>{{i:update-fill}}Se actualiza solo</li>
+    </ul>
+  </div>
+  <div class="escenario">
+    <div class="fondo" aria-hidden="true"><div class="galleta"></div></div>
+    <canvas id="tokkip" tabindex="0" role="button" aria-label="Tokkip. Tócalo para saludarlo; tres toques seguidos y se marea."></canvas>
+    <div class="especies" role="group" aria-label="Cambia su especie">
+      <button type="button" data-species="conejo" aria-pressed="true">Conejito</button>
+      <button type="button" data-species="gato" aria-pressed="false">Gatito</button>
+      <button type="button" data-species="perro" aria-pressed="false">Perrito</button>
+      <button type="button" data-species="robot" aria-pressed="false">Robotito</button>
+      <button type="button" data-species="mapache" aria-pressed="false">Mapache</button>
+    </div>
+    <p class="pista"><span class="con-cursor">Deja el cursor sobre él y se enamora. </span>Tres toques y se marea.</p>
+  </div>
+</section>
+
+<section class="seccion" id="donde" aria-labelledby="donde-t">
+  <div class="envoltura">
+    <h2 id="donde-t" class="aparece">Dónde vive</h2>
+    <p class="intro aparece">La misma carita en cada casa. Instala las que quieras: cada una funciona por su cuenta, y el teléfono, el reloj y la PC se hablan entre sí.</p>
+
+    <div class="casas">
+      <article class="casa telefono aparece">
+        <div class="cabeza">
+          <div class="forma galleta">{{i:mobile-fill}}</div>
+          <div><h3>En tu teléfono</h3><p class="req">Android 12 o más nuevo</p></div>
+        </div>
+        <p>Tu día de un vistazo, y Tokkip creciendo cada vez que te cuidas: pasa por seis etapas, de recién llegado a leyenda.</p>
+        <ul>
+          <li>Rachas, diario y ánimo, sueño, respiraciones guiadas y Pomodoro.</li>
+          <li>Tu dinero: presupuesto de la semana, pagos y deudas con aviso antes de cada fecha.</li>
+          <li>Cuánto scrolleas: si te pasas, Tokkip se marea y te invita a respirar un minuto.</li>
+          <li>Tu agenda de Google Calendar, widgets y notificaciones con tonos propios.</li>
+        </ul>
+      </article>
+
+      <article class="casa aparece">
+        <div class="cabeza">
+          <div class="forma trebol">{{i:watch-fill}}</div>
+          <div><h3>En tu reloj</h3><p class="req">Wear OS 4 o más nuevo</p></div>
+        </div>
+        <ul>
+          <li>Tokkip para mimar con la corona.</li>
+          <li>Respirar, tu ánimo y tus pendientes, al día con el teléfono.</li>
+          <li>Tile, complicaciones y una carátula con formas de galleta, trébol, flor o sol.</li>
+        </ul>
+      </article>
+
+      <article class="casa aparece">
+        <div class="cabeza">
+          <div class="forma sol">{{i:directions_car-fill}}</div>
+          <div><h3>En tu coche</h3><p class="req">Android Auto</p></div>
+        </div>
+        <ul>
+          <li>Un brillo de colores que respira alrededor de Tokkip y la hora.</li>
+          <li>Lo que suena, el clima, tu próximo evento y tus tareas.</li>
+          <li>Después de dos horas manejando, te sugiere una pausa.</li>
+        </ul>
+        <p class="nota">Para uso personal: se activa desde los ajustes de desarrollador de Android Auto.</p>
+      </article>
+    </div>
+
+    <article class="pc aparece" aria-labelledby="pc-t">
+      <div>
+        <div class="cabeza">
+          <div class="forma flor">{{i:desktop_windows-fill}}</div>
+          <div><h3 id="pc-t">En tu PC</h3><p class="req">Windows 10 y 11</p></div>
+        </div>
+        <p class="pc-texto">Una isla arriba de tu pantalla que se asoma cuando la necesitas, clara u oscura y del color que escojas.</p>
+        <ul>
+          <li>Tu día: tareas, Google Calendar con avisos, Pomodoro y respiración.</li>
+          <li>Un portapapeles que guarda lo que copias: <span class="nowrap"><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>V</kbd></span>.</li>
+          <li>Chat en globitos con Claude, Gemini, OpenAI o un modelo que corre en tu PC.</li>
+          <li>Tu música, GitHub y cómo se siente tu PC.</li>
+        </ul>
+      </div>
+      <div data-tabs>
+        <div class="pestanas" role="tablist" aria-label="Pantallas de la isla">
+          <button role="tab" id="t-inicio" aria-controls="p-inicio" aria-selected="true">Inicio</button>
+          <button role="tab" id="t-porta" aria-controls="p-porta" aria-selected="false" tabindex="-1">Portapapeles</button>
+          <button role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" tabindex="-1">Chat</button>
+        </div>
+        <div class="captura" role="tabpanel" id="p-inicio" aria-labelledby="t-inicio">
+          <picture>
+            <source srcset="img/isla-overview-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="img/isla-overview-light.webp" width="688" height="192" alt="La isla abierta en Inicio: Tokkip, tus tareas y tus burbujas de GitHub y Spotify.">
+          </picture>
+        </div>
+        <div class="captura" role="tabpanel" id="p-porta" aria-labelledby="t-porta" hidden>
+          <picture>
+            <source srcset="img/isla-clipboard-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="img/isla-clipboard-light.webp" width="688" height="246" alt="El portapapeles de la isla con textos, una imagen y un PDF copiados." loading="lazy">
+          </picture>
+        </div>
+        <div class="captura" role="tabpanel" id="p-chat" aria-labelledby="t-chat" hidden>
+          <picture>
+            <source srcset="img/isla-prompt-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="img/isla-prompt-light.webp" width="688" height="330" alt="El chat de la isla: preguntas qué ponerte para correr y Tokkip te contesta." loading="lazy">
+          </picture>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="seccion" id="temporadas" aria-labelledby="temporadas-t">
+  <div class="envoltura">
+    <h2 id="temporadas-t" class="aparece">Se viste según la temporada</h2>
+    <p class="intro aparece">Tiene su propio calendario. Si lo dejas en automático se cambia de ropa solo, en todas sus casas a la vez; si no, escoges tú en su guardarropa.</p>
+    <ol class="temporadas">
+      <li data-from="101" data-to="106"><canvas data-outfit="crown" aria-hidden="true"></canvas><b>Día de Reyes</b><span>3 al 6 de enero</span></li>
+      <li data-from="107" data-to="209"><canvas data-outfit="beanie" aria-hidden="true"></canvas><b>El frío</b><span>7 de enero al 9 de febrero</span></li>
+      <li data-from="210" data-to="214"><canvas data-outfit="hearts" aria-hidden="true"></canvas><b>San Valentín</b><span>10 al 14 de febrero</span></li>
+      <li data-from="320" data-to="430"><canvas data-outfit="flowerCrown" aria-hidden="true"></canvas><b>Primavera</b><span>20 de marzo al 30 de abril</span></li>
+      <li data-from="621" data-to="831"><canvas data-outfit="sunglasses" aria-hidden="true"></canvas><b>Verano</b><span>21 de junio al 31 de agosto</span></li>
+      <li data-from="901" data-to="916"><canvas data-outfit="tricolor" aria-hidden="true"></canvas><b>Fiestas patrias</b><span>1 al 16 de septiembre</span></li>
+      <li data-from="1015" data-to="1031"><canvas data-outfit="witchHat" aria-hidden="true"></canvas><b>Halloween</b><span>15 al 31 de octubre</span></li>
+      <li data-from="1101" data-to="1102"><canvas data-outfit="marigolds" aria-hidden="true"></canvas><b>Día de Muertos</b><span>1 y 2 de noviembre</span></li>
+      <li data-from="1103" data-to="1130"><canvas data-outfit="scarf" aria-hidden="true"></canvas><b>Otoño</b><span>3 al 30 de noviembre</span></li>
+      <li data-from="1201" data-to="1215"><canvas data-outfit="antlers" aria-hidden="true"></canvas><b>Diciembre</b><span>1 al 15 de diciembre</span></li>
+      <li data-from="1216" data-to="1230"><canvas data-outfit="santaHat" aria-hidden="true"></canvas><b>Navidad</b><span>16 al 30 de diciembre</span></li>
+      <li data-from="1231" data-to="102"><canvas data-outfit="partyHat" aria-hidden="true"></canvas><b>Año Nuevo</b><span>31 de diciembre al 2 de enero</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="seccion" id="familia" aria-labelledby="familia-t">
+  <div class="envoltura">
+    <h2 id="familia-t" class="aparece">Y su familia</h2>
+    <p class="intro aparece">Cuatro apps más con la misma carita: para tus notas, para moverte, y para que tu PC y tu teléfono se sientan ligeros.</p>
+
+    <div class="familia">
+      <article class="app app-healthy aparece">
+        <div class="app-texto">
+          <div class="cabeza">
+            <div class="forma trebol">{{i:health_and_safety-fill}}</div>
+            <div><h3>Tokkip Healthy PC</h3><p class="req">Windows 10 y 11</p></div>
+          </div>
+          <p>Limpia, optimiza y cuida tu PC, con Tokkip diciéndote cómo se siente. Primero te enseña lo que encontró, tú eliges, y casi todo se puede deshacer.</p>
+          <ul class="chips">
+            <li>{{i:mop-fill}}Limpieza y almacenamiento</li>
+            <li>{{i:rocket_launch-fill}}Optimizar el arranque, la energía y los efectos</li>
+            <li>{{i:thermostat-fill}}Temperatura del procesador, el disco y la tarjeta de video</li>
+            <li>{{i:shield_lock-fill}}Antivirus, actualizaciones y controladores</li>
+            <li>{{i:celebration-fill}}Fiesta cuando liberas espacio</li>
+          </ul>
+        </div>
+        <figure class="app-captura" data-tabs>
+          <div class="pestanas" role="tablist" aria-label="Pantallas de Healthy PC">
+            <button role="tab" id="t-hp-inicio" aria-controls="p-hp-inicio" aria-selected="true">Inicio</button>
+            <button role="tab" id="t-hp-rend" aria-controls="p-hp-rend" aria-selected="false" tabindex="-1">Rendimiento</button>
+          </div>
+          <div role="tabpanel" id="p-hp-inicio" aria-labelledby="t-hp-inicio">
+            <picture>
+              <source srcset="img/healthy-inicio-oscuro.webp" media="(prefers-color-scheme: dark)">
+              <img src="img/healthy-inicio-claro.webp" width="1100" height="700" alt="Inicio de Tokkip Healthy PC: Tokkip, la salud de la PC en un anillo, el espacio libre y la última limpieza." loading="lazy">
+            </picture>
+          </div>
+          <div role="tabpanel" id="p-hp-rend" aria-labelledby="t-hp-rend" hidden>
+            <picture>
+              <source srcset="img/healthy-rend-oscuro.webp" media="(prefers-color-scheme: dark)">
+              <img src="img/healthy-rend-claro.webp" width="1100" height="700" alt="Rendimiento en Healthy PC: procesador, memoria, disco, red y las temperaturas de cada pieza." loading="lazy">
+            </picture>
+          </div>
+        </figure>
+      </article>
+
+      <article class="app app-chica aparece">
+        <canvas class="mini" data-outfit="roundGlasses" aria-hidden="true"></canvas>
+        <div class="cabeza">
+          <div class="forma galleta">{{i:stylus_note-fill}}</div>
+          <div><h3>Tokkip Notas</h3><p class="req">Android y Windows</p></div>
+        </div>
+        <p>Tu cuaderno estilo Notion: todo es una página, y las páginas viven dentro de otras.</p>
+        <ul>
+          <li>Una bandeja para vaciar la cabeza y acomodar después.</li>
+          <li>Tableros, tablas y plantillas para proyectos, clases y viajes.</li>
+          <li>Escribe a mano con tu pluma, en tablet o en una 2 en 1.</li>
+          <li>Se sincroniza con tu propio hosting, cifrada con tu frase secreta.</li>
+        </ul>
+      </article>
+
+      <article class="app app-chica aparece">
+        <canvas class="mini" data-outfit="headphones" aria-hidden="true"></canvas>
+        <div class="cabeza">
+          <div class="forma sol">{{i:fitness_center-fill}}</div>
+          <div><h3>Tokkip Fit</h3><p class="req">Android 12+ y Wear OS</p></div>
+        </div>
+        <p>Ejercicio con Tokkip entrenando a tu lado: se cansa cuando tú te cansas y celebra cada meta.</p>
+        <ul>
+          <li>Hoy: pasos, minutos activos, sueño y pulso, en anillos que se llenan.</li>
+          <li>Gym con series, descansos y récords; cardio con GPS y tu ruta en el mapa.</li>
+          <li>Rutinas en casa con Tokkip haciendo cada ejercicio, y respiraciones guiadas.</li>
+          <li>Desde el reloj con tu pulso en vivo; todo llega a Health Connect.</li>
+        </ul>
+      </article>
+
+      <article class="app app-chica aparece">
+        <canvas class="mini" data-outfit="bow" aria-hidden="true"></canvas>
+        <div class="cabeza">
+          <div class="forma flor">{{i:mobile_check-fill}}</div>
+          <div><h3>Tokkip Health</h3><p class="req">Android, pensado para el Pixel</p></div>
+        </div>
+        <p>Lo que Healthy PC hace en la PC, en tu teléfono, sin root.</p>
+        <ul>
+          <li>Restos de apps que ya no están, cachés y archivos sueltos.</li>
+          <li>Duplicados, qué ocupa tu espacio y comprimir fotos y videos.</li>
+          <li>Limpiezas programadas, con Shizuku o con accesibilidad.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="novedades" aria-labelledby="novedades-t">
+  <div class="envoltura">
+    <div class="al-dia aparece">
+      <div class="forma sol grande">{{i:update-fill}}</div>
+      <div>
+        <h2 id="novedades-t">Siempre al día</h2>
+        <p class="intro">Cada app revisa sola si hay versión nueva y te avisa. Con un toque se descarga, se revisa que llegó completa y se instala encima, sin perder nada de lo tuyo.</p>
+      </div>
+    </div>
+    <ol class="novedades" data-novedades aria-live="polite">
+      <li class="cargando">Buscando las últimas versiones…</li>
+    </ol>
+  </div>
+</section>
+
+<section class="seccion" id="descargar" aria-labelledby="descargar-t">
+  <div class="envoltura">
+    <h2 id="descargar-t" class="aparece">Descargar</h2>
+    <p class="intro aparece">Gratis y de código abierto. Por ahora se instalan desde aquí, no desde una tienda; después cada app se actualiza sola.</p>
+    <ul class="descargas">
+      <li data-app="tokkip">
+        <div class="forma galleta">{{i:mobile-fill}}</div>
+        <div><h3>Tokkip</h3><p>Teléfono (Android 12+), reloj y carátula. <span class="version"></span></p></div>
+        <div class="botones">
+          <a class="boton" data-asset="^Tokkip-\d" href="https://github.com/Andford/tokkip/releases">{{i:download}}Teléfono</a>
+          <a class="boton tonal" data-asset="^Tokkip-Reloj" href="https://github.com/Andford/tokkip/releases">Reloj</a>
+          <a class="boton tonal" data-asset="^Tokkip-Caratula" href="https://github.com/Andford/tokkip/releases">Carátula</a>
+        </div>
+      </li>
+      <li data-app="pc">
+        <div class="forma flor">{{i:desktop_windows-fill}}</div>
+        <div><h3>Tokkip PC</h3><p>La isla para Windows 10 y 11. <span class="version"></span></p></div>
+        <div class="botones"><a class="boton" data-asset="setup\.exe$" href="https://github.com/Andford/tokkip/releases">{{i:download}}Windows</a></div>
+      </li>
+      <li data-app="notas notas-pc">
+        <div class="forma galleta">{{i:stylus_note-fill}}</div>
+        <div><h3>Tokkip Notas</h3><p>Para Android y para Windows. <span class="version"></span></p></div>
+        <div class="botones">
+          <a class="boton" data-for="notas" data-asset="\.apk$" href="https://github.com/Andford/tokkip/releases">{{i:download}}Android</a>
+          <a class="boton tonal" data-for="notas-pc" data-asset="setup\.exe$" href="https://github.com/Andford/tokkip/releases">Windows</a>
+        </div>
+      </li>
+      <li data-app="fit">
+        <div class="forma sol">{{i:fitness_center-fill}}</div>
+        <div><h3>Tokkip Fit</h3><p>Teléfono (Android 12+) y reloj (Wear OS). <span class="version"></span></p></div>
+        <div class="botones">
+          <a class="boton" data-asset="^TokkipFit-\d" href="https://github.com/Andford/tokkip/releases">{{i:download}}Teléfono</a>
+          <a class="boton tonal" data-asset="^TokkipFit-Reloj" href="https://github.com/Andford/tokkip/releases">Reloj</a>
+        </div>
+      </li>
+      <li data-app="healthy-pc">
+        <div class="forma trebol">{{i:health_and_safety-fill}}</div>
+        <div><h3>Tokkip Healthy PC</h3><p>Para Windows 10 y 11. <span class="version"></span></p></div>
+        <div class="botones"><a class="boton" data-asset="setup\.exe$" href="https://github.com/Andford/tokkiphealth/releases">{{i:download}}Windows</a></div>
+      </li>
+      <li data-app="health">
+        <div class="forma flor">{{i:mobile_check-fill}}</div>
+        <div><h3>Tokkip Health</h3><p>Para Android, pensado para el Pixel. <span class="version"></span></p></div>
+        <div class="botones"><a class="boton" data-asset="\.apk$" href="https://github.com/Andford/tokkiphealth/releases">{{i:download}}Android</a></div>
+      </li>
+    </ul>
+
+    <div class="instalar">
+      <details>
+        <summary>Cómo instalar en tu teléfono</summary>
+        <ol>
+          <li>Descarga el archivo que termina en <b>.apk</b>.</li>
+          <li>Ábrelo. Si Android te lo pide, permite instalar apps desde tu navegador.</li>
+          <li>Después, la app te avisa cuando hay versión nueva y se instala encima sin perder tus datos.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Cómo instalar en tu reloj</summary>
+        <p>Instala el APK del reloj (y el de la carátula, si la quieres) con una app de instalación para Wear OS o con <code>adb</code>.</p>
+      </details>
+      <details>
+        <summary>Cómo activarlo en Android Auto</summary>
+        <ol>
+          <li>En el teléfono, abre los ajustes de Android Auto y toca <b>Versión</b> diez veces.</li>
+          <li>En el menú ⋮, entra a <b>Configuración para desarrolladores</b> y activa <b>Fuentes desconocidas</b>.</li>
+          <li>Conecta el teléfono al estéreo. Si Tokkip no aparece, actívalo en <b>Personalizar menú de apps</b>.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Cómo darle acceso a Tokkip Health</summary>
+        <p>En un Pixel sin root, Android no deja tocar los datos de otras apps. Instala <b>Shizuku</b> (recomendado) y dale permiso a Tokkip Health; si no, puede usar la accesibilidad y pulsar "Borrar caché" app por app por ti.</p>
+      </details>
+      <details>
+        <summary>Cómo instalar en Windows</summary>
+        <p>Abre el instalador. Como todavía no está firmado, Windows puede mostrar «Windows protegió tu PC»: da clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>. Las siguientes versiones se instalan desde la misma app.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="privacidad" aria-labelledby="privacidad-t">
+  <div class="envoltura privado aparece">
+    <div class="forma galleta">{{i:shield_lock-fill}}</div>
+    <div>
+      <h2 id="privacidad-t">Lo tuyo se queda contigo</h2>
+      <ul>
+        <li>Sin telemetría, sin anuncios y sin cuentas de Tokkip.</li>
+        <li>Lo que escribes, tus fotos, tus entrenamientos y tus datos se guardan en tus aparatos.</li>
+        <li>Tokkip solo se conecta a lo que tú configuras, y a GitHub para saber si hay versión nueva.</li>
+        <li>Tus claves viven en el almacén seguro de cada sistema, nunca en archivos.</li>
+        <li>Esta página tampoco te rastrea: no usa cookies ni analíticas, y sus letras vienen de este mismo sitio.</li>
+      </ul>
+      <p class="mas"><a href="privacidad.html">Lee el aviso de privacidad completo</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <p>Tokkip es un proyecto personal de Andy, de <a href="https://loperstack.com">LoperStack</a>, hecho en Torreón.</p>
+    <nav aria-label="Enlaces">
+      <a href="https://github.com/Andford/tokkip">Código de Tokkip, Notas y Fit</a>
+      <a href="https://github.com/Andford/tokkiphealth">Código de Tokkip Healthy PC y Health</a>
+      <a href="privacidad.html">Aviso de privacidad</a>
+    </nav>
+    <p class="creditos">Tokkip parte del código abierto de Coucou (MIT, Louis Raillé); Tokkip Healthy PC toma como referencia a Kudu (MIT, Advent Development) y Tokkip Health el motor de SD Maid SE (GPL-3.0, Matthias Urhahn). Tokkip tiene su propio nombre, personaje, sonidos y arte. Íconos Material Symbols (Apache 2.0). Letras Fredoka y Roboto Flex (SIL Open Font License).</p>
+  </div>
+</footer>
+
+<script src="tokkip.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>

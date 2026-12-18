@@ -15,7 +15,8 @@ fi
 # What changed: the commits that touched this app since its last release.
 last=$(git tag --list "${prefix}*" --sort=-v:refname | head -1 || true)
 range=${last:+$last..HEAD}
-notes=$(git log ${range:-HEAD~30..HEAD} --no-merges --format='- %s' -- $scope | grep -viE '^- (build|ci|chore|test)(\(|:)' | head -20 || true)
+root=$(git rev-parse --show-toplevel)
+notes=$(git -C "$root" log ${range:-HEAD~30..HEAD} --no-merges --format='- %s' -- $scope | grep -viE '^- (build|ci|chore|test)(\(|:)' | head -20 || true)
 [ -n "$notes" ] || notes="- Mejoras y arreglos."
 gh release create "$tag" "$@" --title "$title" --notes "$notes" --target "$GITHUB_SHA" --latest=false
 echo "::notice::Publicado $title"
