@@ -8,6 +8,10 @@ name: Android
 # TOKKIP_KEYSTORE_PASSWORD (and TOKKIP_KEY_ALIAS when the key's alias is not
 # "tokkip"), so every build has the same signature and installs over the last
 # one. Without them a throwaway key is used (uninstall first).
+#
+# On main, each app whose versionName has no release yet is published:
+# tokkip-v (phone, watch, watch face), notas-v, fit-v (phone and watch). The
+# apps' updaters and tokkip.loperstack.com read those releases.
 
 on:
   workflow_dispatch:
@@ -17,7 +21,7 @@ on:
       - '.github/workflows/android.yml'
 
 permissions:
-  contents: read
+  contents: write   # publishes each app's release when its version changes
 
 jobs:
   build:
@@ -29,6 +33,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0   # the tags: what each app already published
 
       - uses: actions/setup-java@v4
         with:
@@ -99,3 +104,22 @@ jobs:
           name: Tokkip-Android
           path: out/*.apk
           retention-days: 7
+
+      # Only with the stable key: a release must install over the last one.
+      - name: Publish the releases (new versions only)
+        if: github.ref == 'refs/heads/main' && env.TOKKIP_KEYSTORE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v() { grep -m1 'versionName' "android/$1/build.gradle.kts" | sed -E 's/.*"(.*)".*/\1/'; }
+          sha=${GITHUB_SHA::7}
+          mkdir -p rel
+          t=$(v app); cp out/Tokkip-$sha.apk rel/Tokkip-$t.apk
+          cp out/Tokkip-Reloj-$sha.apk rel/Tokkip-Reloj-$(v wear).apk
+          cp out/Tokkip-Caratula-$sha.apk rel/Tokkip-Caratula-$(v watchface).apk
+          .github/scripts/release.sh tokkip-v "$t" "Tokkip $t" "android/app android/shared android/wear android/watchface" rel/Tokkip-*.apk
+          n=$(v notas); cp out/TokkipNotas-$sha.apk rel/TokkipNotas-$n.apk
+          .github/scripts/release.sh notas-v "$n" "Tokkip Notas para Android $n" android/notas rel/TokkipNotas-$n.apk
+          f=$(v fit); cp out/TokkipFit-$sha.apk rel/TokkipFit-$f.apk
+          cp out/TokkipFit-Reloj-$sha.apk rel/TokkipFit-Reloj-$(v fitwear).apk
+          .github/scripts/release.sh fit-v "$f" "Tokkip Fit $f" "android/fit android/fitwear" rel/TokkipFit-*.apk

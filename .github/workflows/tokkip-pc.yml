@@ -2,7 +2,9 @@ name: Tokkip PC
 
 # Builds Tokkip for Windows (the windows/ folder) on every push to the main
 # branch that touches it, and keeps the installer and the portable .exe as
-# artifacts for a few days. Nothing is published.
+# artifacts for a few days. A new version (src-tauri/tauri.conf.json) is
+# published as the release pc-v<version>, which the app's updater and
+# tokkip.loperstack.com read.
 
 on:
   push:
@@ -14,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # publishes each app's release when its version changes
 
 jobs:
   build:
@@ -27,6 +29,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0   # the tags: what each app already published
 
       - uses: actions/setup-node@v4
         with:
@@ -99,3 +102,10 @@ jobs:
           name: Tokkip-Windows-portable
           path: windows/release/Tokkip.exe
           retention-days: 5
+
+      - name: Publish the release (new version only)
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ../.github/scripts/release.sh pc-v "${{ steps.pack.outputs.version }}" "Tokkip PC ${{ steps.pack.outputs.version }}" windows "release/Tokkip-Windows-${{ steps.pack.outputs.version }}-setup.exe"

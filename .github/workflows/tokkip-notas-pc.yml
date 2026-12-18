@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # publishes each app's release when its version changes
 
 jobs:
   build:
@@ -26,6 +26,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0   # the tags: what each app already published
 
       - uses: actions/setup-node@v4
         with:
@@ -83,3 +84,11 @@ jobs:
           name: TokkipNotas-Windows-portable
           path: notas-pc/release/TokkipNotas.exe
           retention-days: 5
+
+      # A new version (src-tauri/tauri.conf.json) becomes the release notas-pc-v<version>.
+      - name: Publish the release (new version only)
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ../.github/scripts/release.sh notas-pc-v "${{ steps.pack.outputs.version }}" "Tokkip Notas para Windows ${{ steps.pack.outputs.version }}" notas-pc "release/TokkipNotas-Windows-${{ steps.pack.outputs.version }}-setup.exe"
