@@ -10,7 +10,7 @@ const PICK = [
 ];
 $app = (string)($_GET['app'] ?? '');
 $what = strtolower((string)($_GET['que'] ?? ''));
-$r = versions()['apps'][$app] ?? null;
+$r = ((array)versions()['apps'])[$app] ?? null;
 $re = PICK[$app][$what] ?? '/\.(exe|apk)$/';
 foreach ($r['assets'] ?? [] as $a) {
     if (preg_match($re, $a['name'])) {
